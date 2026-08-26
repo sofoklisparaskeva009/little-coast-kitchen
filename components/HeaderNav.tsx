@@ -1,32 +1,21 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
+import { useMenuModal } from "@/context/MenuModalContext";
 
 export default function HeaderNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const { openMenu } = useMenuModal();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const handleMenuClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    openMenu();
+    setMobileMenuOpen(false);
+  };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 sm:px-10 lg:px-16 ${
-        scrolled
-          ? "py-3.5 bg-[#05111D]/85 backdrop-blur-md shadow-xl border-b border-[#D8C4A0]/15"
-          : "py-6 bg-transparent"
-      }`}
-    >
+    <header className="sticky top-0 z-50 w-full bg-[#05111D]/80 backdrop-blur-md border-b border-white/10 px-6 sm:px-10 lg:px-16 py-4 transition-all duration-300">
       <nav
         className="max-w-7xl mx-auto flex items-center justify-between"
         aria-label="Global Navigation"
@@ -34,7 +23,7 @@ export default function HeaderNav() {
         {/* Brand Logo Left */}
         <a
           href="#"
-          className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745] focus-visible:ring-offset-4 focus-visible:ring-offset-[#05111D] rounded-sm"
+          className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745] rounded-sm"
         >
           <Image
             src="/assets/logos/logo-light.png"
@@ -49,36 +38,43 @@ export default function HeaderNav() {
         {/* Desktop Navigation Links & CTA Right */}
         <div className="hidden md:flex items-center space-x-7 lg:space-x-9">
           <a
-            href="#menu"
-            className="text-sm font-medium text-[#F8F1E8]/90 hover:text-[#D8C4A0] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05111D] rounded-xs"
+            href="#"
+            className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
           >
-            Menu
+            HOME
           </a>
+          <a
+            href="#featured-dishes"
+            className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
+          >
+            FEATURED DISHES
+          </a>
+          <button
+            type="button"
+            onClick={openMenu}
+            className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745] cursor-pointer"
+          >
+            MENU
+          </button>
           <a
             href="#story"
-            className="text-sm font-medium text-[#F8F1E8]/90 hover:text-[#D8C4A0] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05111D] rounded-xs"
+            className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
           >
-            Our Story
+            OUR STORY
           </a>
           <a
             href="#visit"
-            className="text-sm font-medium text-[#F8F1E8]/90 hover:text-[#D8C4A0] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05111D] rounded-xs"
+            className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
           >
-            Visit
-          </a>
-          <a
-            href="#visit"
-            className="text-sm font-medium text-[#F8F1E8]/90 hover:text-[#D8C4A0] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05111D] rounded-xs"
-          >
-            Reservations
+            VISIT
           </a>
 
           {/* Primary CTA Button */}
           <a
             href="#visit"
-            className="inline-flex items-center justify-center px-5.5 py-2.5 rounded-full text-sm font-medium bg-[#C97745] text-[#F8F1E8] hover:bg-[#B36537] active:bg-[#A0582D] transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F1E8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#05111D]"
+            className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C97745] text-white hover:bg-[#B36537] active:bg-[#A0582D] transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
-            Book a table
+            BOOK A TABLE
           </a>
         </div>
 
@@ -86,7 +82,7 @@ export default function HeaderNav() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-[#F8F1E8] hover:text-[#D8C4A0] hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
+          className="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-white hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
           aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation menu"
         >
@@ -114,43 +110,50 @@ export default function HeaderNav() {
         </button>
       </nav>
 
-      {/* Mobile Drawer Navigation with smooth entrance animation */}
+      {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="md:hidden mt-3 pt-4 pb-6 px-6 bg-[#05111D]/95 border border-[#D8C4A0]/20 backdrop-blur-xl rounded-2xl shadow-2xl flex flex-col space-y-4 text-center animate-scale-in">
+        <div className="md:hidden mt-3 pt-4 pb-6 px-6 bg-[#05111D]/95 border border-white/15 backdrop-blur-xl rounded-2xl shadow-2xl flex flex-col space-y-4 text-center animate-scale-in">
           <a
-            href="#menu"
+            href="#"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-2 text-base font-medium text-[#F8F1E8] hover:text-[#D8C4A0] transition-colors"
+            className="py-2 text-xs font-bold tracking-wider uppercase text-white hover:text-[#D8C4A0] transition-colors"
           >
-            Menu
+            HOME
           </a>
+          <a
+            href="#featured-dishes"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 text-xs font-bold tracking-wider uppercase text-white hover:text-[#D8C4A0] transition-colors"
+          >
+            FEATURED DISHES
+          </a>
+          <button
+            type="button"
+            onClick={handleMenuClick}
+            className="py-2 text-xs font-bold tracking-wider uppercase text-white hover:text-[#D8C4A0] transition-colors text-center"
+          >
+            MENU
+          </button>
           <a
             href="#story"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-2 text-base font-medium text-[#F8F1E8] hover:text-[#D8C4A0] transition-colors"
+            className="py-2 text-xs font-bold tracking-wider uppercase text-white hover:text-[#D8C4A0] transition-colors"
           >
-            Our Story
+            OUR STORY
           </a>
           <a
             href="#visit"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-2 text-base font-medium text-[#F8F1E8] hover:text-[#D8C4A0] transition-colors"
+            className="py-2 text-xs font-bold tracking-wider uppercase text-white hover:text-[#D8C4A0] transition-colors"
           >
-            Visit
+            VISIT
           </a>
           <a
             href="#visit"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-2 text-base font-medium text-[#F8F1E8] hover:text-[#D8C4A0] transition-colors"
+            className="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-bold tracking-wider uppercase bg-[#C97745] text-white hover:bg-[#B36537] transition-all"
           >
-            Reservations
-          </a>
-          <a
-            href="#visit"
-            onClick={() => setMobileMenuOpen(false)}
-            className="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-full text-base font-medium bg-[#C97745] text-[#F8F1E8] hover:bg-[#B36537] transition-all"
-          >
-            Book a table
+            BOOK A TABLE
           </a>
         </div>
       )}

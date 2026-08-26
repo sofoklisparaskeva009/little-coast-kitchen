@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
+import { MenuModalProvider } from "@/context/MenuModalContext";
+import FullMenuModal from "@/components/FullMenuModal";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -28,7 +30,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${cormorant.variable} ${inter.variable}`}>
       <body className="bg-[#05111D] text-[#F8F1E8] font-sans antialiased min-h-screen">
-        {children}
+        <MenuModalProvider>
+          {children}
+          <FullMenuModal />
+        </MenuModalProvider>
       </body>
     </html>
   );
