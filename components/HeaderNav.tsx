@@ -36,7 +36,7 @@ export default function HeaderNav() {
         </a>
 
         {/* Desktop Navigation Links & CTA Right */}
-        <div className="hidden md:flex items-center space-x-7 lg:space-x-9">
+        <div className="hidden md:flex items-center space-x-6 lg:space-x-8">
           <a
             href="#"
             className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
@@ -57,6 +57,12 @@ export default function HeaderNav() {
             MENU
           </button>
           <a
+            href="#reservation"
+            className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-[#C97745] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
+          >
+            RESERVATIONS
+          </a>
+          <a
             href="#story"
             className="text-xs font-bold tracking-wider uppercase text-white/90 hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C97745]"
           >
@@ -71,7 +77,7 @@ export default function HeaderNav() {
 
           {/* Primary CTA Button */}
           <a
-            href="#visit"
+            href="#reservation"
             className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#C97745] text-white hover:bg-[#B36537] active:bg-[#A0582D] transition-all duration-200 shadow-md hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             BOOK A TABLE
@@ -135,6 +141,13 @@ export default function HeaderNav() {
             MENU
           </button>
           <a
+            href="#reservation"
+            onClick={() => setMobileMenuOpen(false)}
+            className="py-2 text-xs font-bold tracking-wider uppercase text-[#D8C4A0] hover:text-[#C97745] transition-colors"
+          >
+            RESERVATIONS
+          </a>
+          <a
             href="#story"
             onClick={() => setMobileMenuOpen(false)}
             className="py-2 text-xs font-bold tracking-wider uppercase text-white hover:text-[#D8C4A0] transition-colors"
@@ -149,7 +162,7 @@ export default function HeaderNav() {
             VISIT
           </a>
           <a
-            href="#visit"
+            href="#reservation"
             onClick={() => setMobileMenuOpen(false)}
             className="mt-2 inline-flex items-center justify-center px-6 py-3 rounded-full text-xs font-bold tracking-wider uppercase bg-[#C97745] text-white hover:bg-[#B36537] transition-all"
           >

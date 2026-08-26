@@ -1,6 +1,7 @@
 import HeaderNav from "@/components/HeaderNav";
 import HeroSection from "@/components/HeroSection";
 import FeaturedDishes from "@/components/FeaturedDishes";
+import ReservationSection from "@/components/ReservationSection";
 import AboutVisit from "@/components/AboutVisit";
 import Footer from "@/components/Footer";
 
@@ -11,6 +12,7 @@ export default function Home() {
       <main>
         <HeroSection />
         <FeaturedDishes />
+        <ReservationSection />
         <AboutVisit />
       </main>
       <Footer />

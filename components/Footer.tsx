@@ -34,8 +34,13 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#menu" className="hover:text-[#D8C4A0] transition-colors">
+                <a href="#featured-dishes" className="hover:text-[#D8C4A0] transition-colors">
                   Featured Dishes
+                </a>
+              </li>
+              <li>
+                <a href="#reservation" className="hover:text-[#D8C4A0] transition-colors">
+                  Table Reservations
                 </a>
               </li>
               <li>
@@ -46,11 +51,6 @@ export default function Footer() {
               <li>
                 <a href="#visit" className="hover:text-[#D8C4A0] transition-colors">
                   Visit & Location
-                </a>
-              </li>
-              <li>
-                <a href="#visit" className="hover:text-[#D8C4A0] transition-colors">
-                  Contact & Hours
                 </a>
               </li>
             </ul>
@@ -78,9 +78,9 @@ export default function Footer() {
         {/* Note & Bottom Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-[#8FA3A2] font-light">
           <div className="space-y-1 text-center sm:text-left">
-            <p>(c) 2026 Little Coast. All rights reserved.</p>
+            <p>&copy; 2026 Little Coast. All rights reserved.</p>
             <p className="text-[#8FA3A2]/70 italic">
-              Note: Reservations and full menu features will be added in later chapters.
+              Table reservations are collected live and prepared for Make automation webhook.
             </p>
           </div>
           <div className="text-right uppercase tracking-widest text-[#D8C4A0]/80">
