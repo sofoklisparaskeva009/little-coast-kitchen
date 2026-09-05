@@ -46,12 +46,23 @@ export default function ReservationSection() {
     setIsSubmitted(false);
 
     try {
-      console.log('Submitting to API...', formData);
+      const payloadToSend = {
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        phone: formData.phone.trim(),
+        date: formData.date,
+        time: formData.time,
+        guests: formData.guests,
+        notes: formData.notes.trim(),
+        createdAt: new Date().toISOString(),
+      };
+
+      console.log('Submitting to API...', payloadToSend);
 
       const res = await fetch("/api/reservations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payloadToSend),
       });
 
       const result = await res.json().catch(() => null);
