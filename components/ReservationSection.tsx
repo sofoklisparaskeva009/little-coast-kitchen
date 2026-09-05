@@ -10,6 +10,7 @@ import {
   Phone,
   MessageSquare,
   CheckCircle2,
+  AlertCircle,
   Sparkles,
   Utensils,
 } from "lucide-react";
@@ -27,6 +28,7 @@ export default function ReservationSection() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submittedData, setSubmittedData] = useState<typeof formData | null>(null);
 
   const handleChange = (
@@ -34,46 +36,43 @@ export default function ReservationSection() {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errorMessage) setErrorMessage(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
-    // Structure the reservation payload ready for Make webhook integration
-    const reservationData = {
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      date: formData.date,
-      time: formData.time,
-      guests: parseInt(formData.guests, 10),
-      notes: formData.notes.trim(),
-      createdAt: new Date().toISOString(),
-    };
-
-    console.log("Reservation data prepared for Make Webhook:", reservationData);
+    setErrorMessage(null);
+    setIsSubmitted(false);
 
     try {
-      // =========================================================================
-      // MAKE WEBHOOK INTEGRATION PLACEHOLDER
-      // In the next prompt, you will attach your Make webhook URL here:
-      //
-      // const MAKE_WEBHOOK_URL = process.env.NEXT_PUBLIC_MAKE_WEBHOOK_URL || "YOUR_MAKE_WEBHOOK_URL";
-      // await fetch(MAKE_WEBHOOK_URL, {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify(reservationData),
-      // });
-      // =========================================================================
+      console.log('Submitting to API...', formData);
 
-      // Simulate network request delay for smooth UX transition
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      const response = await fetch("/api/reservations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
 
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result || result.success === false) {
+        const errorDetails = result?.error || `Server responded with status code ${response.status}`;
+        console.error("[Frontend] Reservation submission failed:", errorDetails);
+        setErrorMessage(errorDetails);
+        setIsSubmitted(false);
+        return;
+      }
+
+      console.log("[Frontend] Reservation submitted successfully!");
       setSubmittedData(formData);
       setIsSubmitted(true);
-    } catch (error) {
-      console.error("Error submitting reservation:", error);
+    } catch (error: any) {
+      console.error("[Frontend] Network or fetch exception submitting reservation:", error);
+      setIsSubmitted(false);
+      setErrorMessage(
+        error.message || "Unable to submit reservation. Please check your connection and try again."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -82,6 +81,7 @@ export default function ReservationSection() {
   const handleReset = () => {
     setIsSubmitted(false);
     setSubmittedData(null);
+    setErrorMessage(null);
     setFormData({
       name: "",
       email: "",
@@ -194,6 +194,15 @@ export default function ReservationSection() {
           ) : (
             /* Reservation Form */
             <form onSubmit={handleSubmit} className="space-y-6">
+              {errorMessage && (
+                <div className="bg-red-500/10 border border-red-500/40 rounded-2xl p-4 flex items-start space-x-3 text-red-200 text-sm animate-fade-in">
+                  <AlertCircle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                  <div>
+                    <strong className="block font-semibold text-red-300">Submission Error</strong>
+                    <span>{errorMessage}</span>
+                  </div>
+                </div>
+              )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Full Name */}
                 <div className="space-y-2">
