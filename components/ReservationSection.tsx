@@ -48,16 +48,16 @@ export default function ReservationSection() {
     try {
       console.log('Submitting to API...', formData);
 
-      const response = await fetch("/api/reservations", {
+      const res = await fetch("/api/reservations", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
 
-      const result = await response.json().catch(() => null);
+      const result = await res.json().catch(() => null);
 
-      if (!response.ok || !result || result.success === false) {
-        const errorDetails = result?.error || `Server responded with status code ${response.status}`;
+      if (!res.ok || !result || result.success === false) {
+        const errorDetails = result?.error || `Server responded with status code ${res.status}`;
         console.error("[Frontend] Reservation submission failed:", errorDetails);
         setErrorMessage(errorDetails);
         setIsSubmitted(false);
