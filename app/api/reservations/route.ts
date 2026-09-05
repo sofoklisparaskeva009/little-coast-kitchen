@@ -102,14 +102,38 @@ export async function POST(request: Request) {
       }
     };
 
-    const makeWebhookUrl =
+    const baseUrl =
       process.env.MAKE_WEBHOOK_URL ||
       process.env.NEXT_PUBLIC_MAKE_WEBHOOK_URL ||
       "https://hook.eu1.make.com/uw5q1agadaopagss2dg4g1y8ll5ngkdn";
 
-    console.log("[Server /api/reservations] Sending comprehensive payload to Make Webhook:", payload);
+    // Build URL search params so parameters are delivered in BOTH the URL query string AND the POST body
+    const queryParams = new URLSearchParams({
+      name,
+      email,
+      phone,
+      date,
+      time,
+      guests: guestsStr,
+      notes,
+      createdAt,
+      full_name: name,
+      fullName: name,
+      customer_name: name,
+      email_address: email,
+      phone_number: phone,
+      reservation_date: date,
+      reservation_time: time,
+      guest_count: String(guestsNum),
+      special_requests: notes,
+    });
 
-    const makeResponse = await fetch(makeWebhookUrl, {
+    const targetUrl = `${baseUrl}${baseUrl.includes("?") ? "&" : "?"}${queryParams.toString()}`;
+
+    console.log("[Server /api/reservations] Sending reservation payload to Make Webhook URL:", targetUrl);
+    console.log("[Server /api/reservations] Body Payload:", payload);
+
+    const makeResponse = await fetch(targetUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
